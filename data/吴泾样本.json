@@ -1,0 +1,685 @@
+{
+  "meta": {
+    "target": "华东师范大学闵行校区正门（东川路500号）",
+    "mode": "步行通勤（沿城市道路规划）；租金、总价、面积、户型为公开列表真实字段，物业费及部分站距为同片区估算",
+    "source": "58同城、安居客、房天下、贝壳找房、闵行区租赁住房信息平台公开数据整理",
+    "source_url": "https://sh.58.com/zfjh/chuzu-8558-wujingsh/",
+    "collected_at": "2026-11-23",
+    "synthetic": false,
+    "verification": "公开房源列表整理，非实时在租/在售保证；物业费、个别站距与步行通勤为估算，实际以看房签约为准"
+  },
+  "rows": [
+    {
+      "id": "WJ-RENT-01",
+      "name": "万乐城",
+      "district": "吴泾",
+      "room": "一居室",
+      "tenure": "rent",
+      "rent": 2400,
+      "fees": 200,
+      "commute": 28,
+      "station": 213,
+      "area": 28,
+      "elevator": true,
+      "south": true,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-8558-wujingsh/",
+      "source_note": "58同城：2400元/月，距15号线永德路213米，电梯朝南；物业费为估算"
+    },
+    {
+      "id": "WJ-RENT-02",
+      "name": "塘泾南苑",
+      "district": "吴泾",
+      "room": "一居室",
+      "tenure": "rent",
+      "rent": 4200,
+      "fees": 220,
+      "commute": 26,
+      "station": 551,
+      "area": 68.23,
+      "elevator": null,
+      "south": null,
+      "amenities": [
+        "超市",
+        "医疗"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-8558-wujingsh/",
+      "source_note": "58同城：4200元/月，距永德路551米；电梯/朝向/物业费待核验"
+    },
+    {
+      "id": "WJ-RENT-03",
+      "name": "新华小区",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 4200,
+      "fees": 100,
+      "commute": 31,
+      "station": 2254,
+      "area": 81,
+      "elevator": false,
+      "south": null,
+      "amenities": [
+        "超市",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-292-laominhang/",
+      "source_note": "58同城：精装81㎡，4200元/月；老公房无电梯，站距为坐标估算"
+    },
+    {
+      "id": "WJ-RENT-04",
+      "name": "新华小区",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 3800,
+      "fees": 95,
+      "commute": 31,
+      "station": 2254,
+      "area": 69.88,
+      "elevator": false,
+      "south": null,
+      "amenities": [
+        "超市",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-292-laominhang/",
+      "source_note": "58同城：69.88㎡，3800元/月；老公房无电梯"
+    },
+    {
+      "id": "WJ-RENT-05",
+      "name": "新华小区",
+      "district": "吴泾",
+      "room": "合租单间",
+      "tenure": "rent",
+      "rent": 1550,
+      "fees": 80,
+      "commute": 31,
+      "station": 2254,
+      "area": 25,
+      "elevator": false,
+      "south": null,
+      "amenities": [
+        "超市"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zfjh/chuzu-292-laominhang/",
+      "source_note": "58同城个人房源：次卧25㎡，1550元/月（合租）"
+    },
+    {
+      "id": "WJ-RENT-06",
+      "name": "双柏小区",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 3100,
+      "fees": 90,
+      "commute": 39,
+      "station": 2824,
+      "area": 55.29,
+      "elevator": false,
+      "south": null,
+      "amenities": [
+        "超市",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-8558-wujingsh/",
+      "source_note": "58同城：55.29㎡，3100元/月；老公房无电梯，站距为坐标估算"
+    },
+    {
+      "id": "WJ-RENT-07",
+      "name": "枫桦景苑",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 5500,
+      "fees": 300,
+      "commute": 30,
+      "station": 1843,
+      "area": 100.01,
+      "elevator": true,
+      "south": null,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-8558-wujingsh/",
+      "source_note": "58同城：北区100.01㎡，5500元/月，电梯中区"
+    },
+    {
+      "id": "WJ-RENT-08",
+      "name": "紫竹半岛",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 8300,
+      "fees": 350,
+      "commute": 18,
+      "station": 1973,
+      "area": 104.89,
+      "elevator": true,
+      "south": true,
+      "amenities": [
+        "公园",
+        "医疗"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-8558-wujingsh/",
+      "source_note": "58同城：104.89㎡，8300元/月，距紫竹高新区1973米，电梯"
+    },
+    {
+      "id": "WJ-RENT-09",
+      "name": "现代苑",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 4400,
+      "fees": 120,
+      "commute": 30,
+      "station": 2156,
+      "area": 95,
+      "elevator": null,
+      "south": null,
+      "amenities": [
+        "超市",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zufang-278-wujingsh/",
+      "source_note": "58同城：95㎡，4400元/月；电梯待核验，站距为坐标估算"
+    },
+    {
+      "id": "WJ-RENT-10",
+      "name": "塘泾北苑",
+      "district": "吴泾",
+      "room": "三居室",
+      "tenure": "rent",
+      "rent": 7200,
+      "fees": 280,
+      "commute": 31,
+      "station": 926,
+      "area": 124.5,
+      "elevator": null,
+      "south": null,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zufang-278-wujingsh/",
+      "source_note": "58同城：124.5㎡，7200元/月，距永德路926米"
+    },
+    {
+      "id": "WJ-RENT-11",
+      "name": "万科花园小城",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 4900,
+      "fees": 260,
+      "commute": 34,
+      "station": 2568,
+      "area": 87,
+      "elevator": true,
+      "south": null,
+      "amenities": [
+        "超市",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zufang-278-wujingsh/",
+      "source_note": "58同城：87㎡，4900元/月；电梯房，站距为坐标估算"
+    },
+    {
+      "id": "WJ-RENT-12",
+      "name": "万科花园小城",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 7200,
+      "fees": 270,
+      "commute": 34,
+      "station": 2568,
+      "area": 89,
+      "elevator": true,
+      "south": null,
+      "amenities": [
+        "超市",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zufang-278-wujingsh/",
+      "source_note": "58同城：89㎡，7200元/月；电梯房"
+    },
+    {
+      "id": "WJ-RENT-13",
+      "name": "永德小区",
+      "district": "吴泾",
+      "room": "一居室",
+      "tenure": "rent",
+      "rent": 2400,
+      "fees": 90,
+      "commute": 35,
+      "station": 2194,
+      "area": 42.5,
+      "elevator": false,
+      "south": true,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zufang-712-wujingsh/",
+      "source_note": "58同城：42.5㎡，2400元/月，朝南；老公房无电梯"
+    },
+    {
+      "id": "WJ-RENT-14",
+      "name": "永德小区",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 4000,
+      "fees": 100,
+      "commute": 35,
+      "station": 2194,
+      "area": 60,
+      "elevator": false,
+      "south": true,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zufang-278-wujingsh/",
+      "source_note": "58同城：60㎡，4000元/月，朝南"
+    },
+    {
+      "id": "WJ-RENT-15",
+      "name": "永德小区",
+      "district": "吴泾",
+      "room": "一居室",
+      "tenure": "rent",
+      "rent": 2800,
+      "fees": 95,
+      "commute": 35,
+      "station": 2194,
+      "area": 49,
+      "elevator": false,
+      "south": true,
+      "amenities": [
+        "超市",
+        "医疗"
+      ],
+      "source_url": "https://sh.zu.anjuke.com/fangyuan/4704626402582541",
+      "source_note": "安居客：49㎡，2800元/月，朝南精装"
+    },
+    {
+      "id": "WJ-RENT-16",
+      "name": "枫桦景苑",
+      "district": "吴泾",
+      "room": "三居室",
+      "tenure": "rent",
+      "rent": 6200,
+      "fees": 320,
+      "commute": 30,
+      "station": 1843,
+      "area": 118,
+      "elevator": true,
+      "south": null,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zufang-278-wujingsh/",
+      "source_note": "58同城：南区118㎡，6200元/月；电梯房"
+    },
+    {
+      "id": "WJ-RENT-17",
+      "name": "氯碱小区",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 3300,
+      "fees": 100,
+      "commute": 45,
+      "station": 3209,
+      "area": 72.9,
+      "elevator": false,
+      "south": null,
+      "amenities": [
+        "超市"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-27-wujingsh/",
+      "source_note": "58同城：72.9㎡，3300元/月；老公房无电梯，站距为坐标估算"
+    },
+    {
+      "id": "WJ-RENT-18",
+      "name": "虹梅景苑",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 4500,
+      "fees": 240,
+      "commute": 21,
+      "station": 1125,
+      "area": 93.44,
+      "elevator": true,
+      "south": true,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-27-wujingsh/",
+      "source_note": "58同城：二街坊93.44㎡，4500元/月，南北通透，距永德路1125米"
+    },
+    {
+      "id": "WJ-RENT-19",
+      "name": "虹梅新苑",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 4600,
+      "fees": 230,
+      "commute": 19,
+      "station": 1623,
+      "area": 93,
+      "elevator": null,
+      "south": null,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-8558-wujingsh/",
+      "source_note": "58同城：北区四期93㎡，4600元/月，距永德路1623米"
+    },
+    {
+      "id": "WJ-RENT-20",
+      "name": "虹梅景苑",
+      "district": "吴泾",
+      "room": "三居室",
+      "tenure": "rent",
+      "rent": 7000,
+      "fees": 300,
+      "commute": 21,
+      "station": 1651,
+      "area": 136,
+      "elevator": true,
+      "south": true,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zufang-712-wujingsh/",
+      "source_note": "58同城：四街坊136㎡，7000元/月，距永德路1651米"
+    },
+    {
+      "id": "WJ-RENT-21",
+      "name": "嘉怡水岸",
+      "district": "吴泾",
+      "room": "一居室",
+      "tenure": "rent",
+      "rent": 5000,
+      "fees": 200,
+      "commute": 17,
+      "station": 1858,
+      "area": 52,
+      "elevator": true,
+      "south": null,
+      "amenities": [
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-8558-wujingsh/",
+      "source_note": "58同城：5000元/月；公寓面积为估算，站距为坐标估算"
+    },
+    {
+      "id": "WJ-RENT-22",
+      "name": "广南星园",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "rent",
+      "rent": 8000,
+      "fees": 250,
+      "commute": 21,
+      "station": 1904,
+      "area": 90,
+      "elevator": null,
+      "south": null,
+      "amenities": [
+        "公园",
+        "医疗"
+      ],
+      "source_url": "https://sh.58.com/zfjh/chuzu-8558-wujingsh/",
+      "source_note": "58同城：8000元/月；面积/电梯待核验，站距为坐标估算"
+    },
+    {
+      "id": "WJ-RENT-23",
+      "name": "吴泾宝龙广场",
+      "district": "吴泾",
+      "room": "一居室",
+      "tenure": "rent",
+      "rent": 2300,
+      "fees": 150,
+      "commute": 20,
+      "station": 1105,
+      "area": 30,
+      "elevator": null,
+      "south": null,
+      "amenities": [
+        "超市"
+      ],
+      "source_url": "https://sh.58.com/zfjh/zufang-278-wujingsh/",
+      "source_note": "58同城：30㎡，2300元/月，距永德路1105米"
+    },
+    {
+      "id": "WJ-RENT-24",
+      "name": "新黄浦筑梦城",
+      "district": "吴泾",
+      "room": "一居室",
+      "tenure": "rent",
+      "rent": 4200,
+      "fees": 100,
+      "commute": 26,
+      "station": 654,
+      "area": 40,
+      "elevator": true,
+      "south": null,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://zlzf.shmh.gov.cn/AffordableDetail.html?rowGuid=308120af-69e4-4975-8a43-077931935279",
+      "source_note": "政府人才公寓：备案105.2元/㎡，40㎡约4200元，距永德路约700米"
+    },
+    {
+      "id": "WJ-SALE-01",
+      "name": "虹梅景苑",
+      "district": "吴泾",
+      "room": "三居室",
+      "tenure": "sale",
+      "price": 389,
+      "rent": null,
+      "commute": 21,
+      "station": 1125,
+      "area": 127.25,
+      "elevator": true,
+      "south": true,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://shanghai.anjuke.com/sale/minhang-q-wujingsh/v2/",
+      "source_note": "安居客：一街坊127.25㎡，389万，30570元/㎡，南北通透"
+    },
+    {
+      "id": "WJ-SALE-02",
+      "name": "紫竹半岛",
+      "district": "吴泾",
+      "room": "三居室",
+      "tenure": "sale",
+      "price": 630,
+      "rent": null,
+      "commute": 18,
+      "station": 1973,
+      "area": 104.94,
+      "elevator": true,
+      "south": true,
+      "amenities": [
+        "公园",
+        "医疗"
+      ],
+      "source_url": "https://shanghai.anjuke.com/sale/minhang-q-wujingsh/v2/",
+      "source_note": "安居客：104.94㎡，630万，60035元/㎡，电梯"
+    },
+    {
+      "id": "WJ-SALE-03",
+      "name": "虹梅景苑",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "sale",
+      "price": 239,
+      "rent": null,
+      "commute": 21,
+      "station": 1125,
+      "area": 86.38,
+      "elevator": true,
+      "south": true,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://shanghai.anjuke.com/sale/minhang-q-wujingsh/v2/",
+      "source_note": "安居客：一街坊86.38㎡，239万，27669元/㎡"
+    },
+    {
+      "id": "WJ-SALE-04",
+      "name": "永德宝邸北区",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "sale",
+      "price": 325,
+      "rent": null,
+      "commute": 25,
+      "station": 492,
+      "area": 89.49,
+      "elevator": true,
+      "south": null,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://shanghai.anjuke.com/sale/minhang-q-wujingsh/v2/",
+      "source_note": "安居客：89.49㎡，325万，36317元/㎡，电梯"
+    },
+    {
+      "id": "WJ-SALE-05",
+      "name": "双柏小区",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "sale",
+      "price": 141.8,
+      "rent": null,
+      "commute": 39,
+      "station": 2824,
+      "area": 57.41,
+      "elevator": false,
+      "south": null,
+      "amenities": [
+        "超市",
+        "公园"
+      ],
+      "source_url": "https://sh.esf.fang.com/house-a018-b05249/",
+      "source_note": "房天下：57.41㎡，141.8万，24699元/㎡"
+    },
+    {
+      "id": "WJ-SALE-06",
+      "name": "新华小区",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "sale",
+      "price": 148,
+      "rent": null,
+      "commute": 31,
+      "station": 2254,
+      "area": 58.09,
+      "elevator": false,
+      "south": null,
+      "amenities": [
+        "超市",
+        "公园"
+      ],
+      "source_url": "https://sh.esf.fang.com/house-a018-b05249/",
+      "source_note": "房天下：58.09㎡，148万，25477元/㎡"
+    },
+    {
+      "id": "WJ-SALE-07",
+      "name": "枫桦景苑",
+      "district": "吴泾",
+      "room": "三居室",
+      "tenure": "sale",
+      "price": 380,
+      "rent": null,
+      "commute": 30,
+      "station": 1843,
+      "area": 103.59,
+      "elevator": true,
+      "south": null,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://sh.esf.fang.com/house-a018-b05249/",
+      "source_note": "房天下：103.59㎡，380万，36683元/㎡"
+    },
+    {
+      "id": "WJ-SALE-08",
+      "name": "虹梅新苑",
+      "district": "吴泾",
+      "room": "两居室",
+      "tenure": "sale",
+      "price": 244,
+      "rent": null,
+      "commute": 19,
+      "station": 1623,
+      "area": 93.1,
+      "elevator": null,
+      "south": true,
+      "amenities": [
+        "超市",
+        "医疗",
+        "公园"
+      ],
+      "source_url": "https://m.anjuke.com/sh/sale/ditiefang-l1018-s10399/",
+      "source_note": "安居客：北区93.1㎡，244万，26209元/㎡"
+    },
+    {
+      "id": "WJ-SALE-09",
+      "name": "万科花园小城",
+      "district": "吴泾",
+      "room": "三居室",
+      "tenure": "sale",
+      "price": 310,
+      "rent": null,
+      "commute": 34,
+      "station": 2568,
+      "area": 89,
+      "elevator": true,
+      "south": null,
+      "amenities": [
+        "超市",
+        "公园"
+      ],
+      "source_url": "https://shanghai.anjuke.com/ditie-sale/j160183/",
+      "source_note": "安居客：89㎡，310万，35086元/㎡，电梯"
+    }
+  ]
+}
