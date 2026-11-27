@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>宜居选址 · AI思维与实践</title><meta name="description" content="用清晰的数据，找到更适合你的住处。住房选址课程实践原型。"><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="#"><span class="logo">⌂</span><strong>宜居选址</strong><small>AI思维与实践</small></a><span class="header-note">让每一次选择，都有据可循</span><button id="help">使用指南 ↗</button></header>
+<div class="layout"><aside class="nav"><div class="eyebrow">WORKSPACE / 课程实践</div><button data-view="recommend" class="active">◈　住房推荐</button><button data-view="data">▥　导入与采集</button><button data-view="method">◉　评价方法</button><button data-view="experiment">⌁　对照实验</button><button data-view="map">◱　地图选址</button><div class="nav-bottom"><span class="dot"></span> 所有导入与比较均在本机处理<p>原型版本 1.0<br>从需求理解到可解释决策</p></div></aside>
+<main><section class="hero"><div><div class="eyebrow">NATIONWIDE · 全国住房选址</div><h1>找到适合你的<br><span>下一处住处。</span></h1><p>覆盖全国城市的租房与购房智能选址，让每一次选择都有据可循。</p></div><div class="hero-art" aria-hidden="true"><span class="orbit"></span><i class="building b1"></i><i class="building b2"></i><i class="building b3"></i><i class="tree"></i><span class="art-label">HOME / YOUR NEXT CHAPTER</span></div></section>
+<section class="target-panel panel" id="target-panel">
+ <div class="tp-grid">
+  <div class="tp-block">
+   <span class="eyebrow">STEP 01 · 选择需求类型</span>
+   <div class="seg" id="tenure-switch">
+    <button type="button" data-tenure="rent" class="active">🏠 我要租房</button>
+    <button type="button" data-tenure="sale">🏘 我要购房</button>
+   </div>
+  </div>
+  <div class="tp-block tp-loc">
+   <span class="eyebrow">STEP 02 · 设置通勤目标（全国可搜）</span>
+   <div class="tp-form">
+    <select id="target-city" aria-label="选择城市"></select>
+    <input id="target-address" placeholder="区/县＋详细地址，如：海淀区中关村大街1号">
+    <button id="target-locate" class="primary" type="button">定位目标</button>
+   </div>
+   <p class="fine" id="target-status"></p>
+  </div>
+ </div>
+ <details class="key-guide">
+  <summary>🔑 第一次用？如何配置高德 Key（点开看步骤）</summary>
+  <ol>
+   <li>打开 <a href="https://console.amap.com/dev/key/app" target="_blank" rel="noreferrer">高德开放平台控制台</a> → 应用管理 → 我的应用 → 创建新应用</li>
+   <li>添加 Key，服务平台选「<b>Web端(JS API)</b>」；创建成功后会同时给出 Key 和 安全密钥</li>
+   <li>若当时没复制安全密钥：Key 列表里点该 Key 的「设置」→ 安全密钥，可查看或重置</li>
+   <li>回到本页点「配置高德 Key」，把 Key 和安全密钥填进去保存；只存本机浏览器</li>
+  </ol>
+  <div class="actions"><button id="key-guide-open" class="primary" type="button">打开 Key 配置</button><span class="fine">不配 Key 也能用「免 Key 模式」导入 CSV。</span></div>
+ </details>
+ <div class="actions"><button id="load-real" type="button">载入吴泾公开观察样本（33条）</button><button id="load-demo" type="button">载入全国多城市演示数据</button><button id="target-poi" type="button">预览周边住宅区</button><button id="target-key" type="button">配置高德 Key</button></div>
+ <div class="enrich-head" style="margin-top:12px"><span class="chip" id="key-chip">Key 未配置</span><span class="chip" id="target-chip">目标：未定位</span></div>
+ <div id="target-preview" hidden></div>
+ <p class="fine" id="target-foot">说明：本平台不抓取贝壳/链家等平台（无面向个人的开放接口，且有反爬与跨域限制）。你只需导入房源的基础信息（小区/名称、租金或总价），配置高德 Key 后可在「导入与采集 → 自动补全」中补齐坐标、区/街道、通勤时间、最近地铁与生活配套，再导出规范 CSV。Key 只保存在本机浏览器，页面不会上传。</p>
+</section><div id="notice" class="notice"></div><div id="message" class="message" role="status" hidden></div>
+<section id="view-recommend" class="view"><div class="workspace"><div class="results"><div class="section-heading"><div><h2>你的候选方案</h2><p id="result-caption"></p></div><button id="export">导出本次结果 ↓</button></div><div id="stats" class="stats"></div><div class="toolbar"><div id="tabs"><button data-status="eligible" class="selected">可推荐</button><button data-status="pending">待核验</button><button data-status="excluded">已排除</button></div><button id="compare">对比 <span id="compare-count">0</span>/3</button></div><div id="cards"></div><button id="more" hidden>查看更多</button></div>
+<aside class="requirements"><div class="section-heading"><h2>01　说说你的需求</h2><span class="pill" id="model-mode">本地分类＋规则</span></div><label for="query">用自然语言描述</label><textarea id="query" rows="4" maxlength="2000" placeholder="预算2500元以内，通勤不超过45分钟，最好有电梯，通勤优先"></textarea><button id="parse" class="primary full">解析需求 →</button><p class="fine">识别结果只是草稿，确认后才更新推荐。</p><div id="parse-notes" class="fine"></div><hr><h2>02　确认筛选条件</h2><form id="filters"><label id="wrap-budget">每月固定支出上限 <span>元／月</span><input id="budget" type="number" min="1" max="1000000" required value="2500"></label><label id="wrap-saleBudget" hidden>购房总价预算 <span>万元</span><input id="saleBudget" type="number" min="1" max="100000" step="1" required value="300"></label><label>单程通勤上限 <span>分钟</span><input id="maxCommute" type="number" min="1" max="1440" required value="45"></label><label>片区<select id="district"></select></label><label>户型<select id="room"><option>不限</option><option>一居室</option><option>合租单间</option><option>两居室</option></select></label><label>到站步行距离上限 <span>米，可留空</span><input id="maxStation" type="number" min="0" placeholder="不限制"></label><label class="check"><input type="checkbox" id="elevator"> 必须有电梯</label><p class="fine" id="target"></p><hr><h2>03　你更看重什么</h2><div class="presets"><button type="button" data-preset="balanced">均衡</button><button type="button" data-preset="budget">预算优先</button><button type="button" data-preset="commute">通勤优先</button></div><div id="weights"></div><label class="check"><input type="checkbox" id="preferElevator" checked> 偏好有电梯</label><label class="check"><input type="checkbox" id="preferSouth" checked> 偏好朝南</label><p class="fine">居住条件仅比较已勾选的偏好。权重为0时关闭该维度。</p><button class="primary full" type="submit">确认并更新推荐</button><button type="button" id="reset" class="full">恢复默认条件</button></form><p class="fine" id="dirty"></p></aside></div></section>
+<!-- 导入与采集：上传网页 / 粘贴文字 → 解析 → 补全 → 数据表 -->
+<section id="view-data" class="view" hidden>
+ <div class="section-heading"><div><h2>导入与采集</h2><p>上传网页 / CSV / JSON（可一次多选）或粘贴文字，自动解析后用高德补全，导出规范 CSV。数据只保存在本机。</p></div><button id="download-data">下载当前 JSON</button></div>
+ <div class="panel">
+  <h3 class="step-h">① 选导入模式</h3>
+  <div class="mode-cards" id="mode-switch">
+   <button type="button" data-mode="key" class="mode-card active"><b>用高德 Key</b><span>只填小区 + 租金/总价；坐标、片区、通勤、地铁、配套自动补全</span></button>
+   <button type="button" data-mode="nokey" class="mode-card"><b>不用 Key</b><span>文件自带通勤/到站/配套/电梯/朝南，纯本地评分</span></button>
+  </div>
+  <p class="fine" id="mode-hint"></p>
+
+  <h3 class="step-h">② 上传文件或粘贴文字</h3>
+  <label class="dropzone" id="upload-dropzone">
+   <input id="upload" type="file" accept=".html,.htm,.txt,.csv,.json" multiple>
+   <strong class="dz-title" id="upload-title">📄 上传网页 / CSV / JSON（可多选）</strong>
+   <p class="dz-steps" id="upload-steps">安居客列表页 → 右键「另存为」→ 选「网页，仅 HTML」→ 把保存的 .html 拖到这里</p>
+   <p class="dz-alt" id="upload-alt">也支持 .txt / .csv / .json；多个文件自动合并去重</p>
+   <p class="fine" id="upload-file-name">尚未选择文件</p>
+  </label>
+  <div class="chan-box" id="web-channel"><b>渠道：</b><span class="chan">安居客</span> 目前只适配安居客列表页；其他站点结构不同，暂不放入。</div>
+  <label id="paste-wrap">或粘贴文字（可选）<span>多条之间空一行更稳；已上传文件时忽略这里</span><textarea id="import-text" rows="5" placeholder="直接粘贴房源列表文字，例如：&#10;万科城市花园 2室1厅 89㎡ 4500元/月 闵行区七莘路3333号"></textarea></label>
+  <div id="nokey-example" hidden><b>免 Key 模式需要这些列：</b>
+<pre><b>小区,租金,通勤,到站,配套,电梯,朝南</b>
+氯碱小区,2200,45,600,超市|医疗,是,是</pre>
+   <p class="fine">通勤=分钟；到站=米；配套用 | 分隔（超市/医疗/公园）；电梯、朝南填 是/否。</p>
+  </div>
+
+  <h3 class="step-h">③ 解析</h3>
+  <div class="actions"><button id="import-parse" class="primary" type="button">解析并核验</button><button id="import-export" type="button">导出 CSV</button></div>
+  <p class="fine" id="import-status">尚未导入。</p>
+  <div id="verify-box" hidden>
+   <b>核验结果</b>
+   <p class="fine" id="verify-summary"></p>
+   <div class="actions"><button id="verify-enrich" class="primary" type="button">用高德补全</button><button id="verify-manual" type="button">手动补全</button><button id="verify-skip" type="button">不补全，直接看结果</button></div>
+  </div>
+
+  <details class="meta-details"><summary>元数据与模板（可选）</summary>
+   <div class="import-fields"><label>通勤目的地<input id="import-target" placeholder="如：某公司／校区"></label><label>交通方式<input id="import-mode" placeholder="如：工作日早高峰公共交通"></label><label>来源<input id="import-source" placeholder="原始来源与核验方式"></label><label>采集日期<input id="import-date" type="date"></label></div>
+   <label class="check"><input type="checkbox" id="import-synthetic"> 文件是模拟数据</label>
+   <div class="actions"><button id="template-min">下载精简模板</button><button id="template">下载完整模板</button><button id="restore-data">恢复演示数据</button><button id="clear-local">清除本地记录</button></div>
+  </details>
+
+  <details class="fmt-help">
+   <summary>📖 格式速查与示例</summary>
+   <div id="fmt-key">
+    <p><b>用 Key 模式：最少只要 小区名 + 租金（或总价）</b>，其余留空，解析后选择是否补全。</p>
+<pre><b>小区,租金,户型,面积,片区,地址,链接</b>
+氯碱小区,2200,1室1厅,43,闵行,剑川路50弄,https://example.com/1</pre>
+    <p>表头中英文都认；空值留空不写 0；户型自动归一（1室1厅→一居室）；配套用 | 分隔。</p>
+    <details><summary>JSON / 网页 .html / 粘贴文字</summary>
+     <p>JSON：与「下载当前 JSON」同格式。<br>网页：安居客列表页「另存为 .html」后上传。<br>文字：一条一块、空行分隔，如 <code>小区 2室1厅 89㎡ 租金4500元/月 地址</code>。</p>
+    </details>
+   </div>
+   <p class="fine">多文件合并：有链接按链接去重，没链接按「小区+租金+面积」。</p>
+  </details>
+ </div>
+<!-- 高德自动补全：只填空缺，失败项留空进入待核验 -->
+<div class="panel" id="enrich-panel">
+  <h3>自动补全（高德）</h3>
+  <p>坐标为补全基础，会优先写入；行政区、通勤时间、最近地铁与周边配套按需补全。<b>只填空缺，不覆盖你已填写的值</b>；补全失败的项保持为空并进入“待核验”，可导出日志逐条核对。</p>
+  <div class="enrich-head"><span class="chip" id="enrich-key-chip">Key 未配置</span><span class="chip" id="enrich-target-chip">目标：未定位</span><span class="chip" id="enrich-count-chip">0 条可补全</span></div>
+  <div class="enrich-grid">
+   <label>采集半径 <span>km，留空不限制</span><input id="enrich-radius" type="number" min="0.5" max="60" step="0.5" placeholder="如 5"></label>
+   <label>补全目标 <span>可在页首修改</span><input id="enrich-target-text" readonly value="—"></label>
+  </div>
+  <div class="enrich-tasks">
+   <label class="check"><input type="checkbox" id="enrich-commute" checked> 通勤时间（公交路径规划）</label>
+   <label class="check"><input type="checkbox" id="enrich-poi" checked> 最近地铁与生活配套</label>
+  </div>
+  <div class="actions"><button id="enrich-run" class="primary" type="button">开始补全</button><button id="enrich-stop" type="button" disabled>停止</button><button id="enrich-export" type="button">导出规范 CSV</button><button id="enrich-log-export" type="button">导出补全日志</button></div>
+  <div class="enrich-bar-wrap" id="enrich-bar-wrap"><div id="enrich-bar"></div></div>
+  <p class="fine" id="enrich-status">尚未补全。导入数据后点击“开始补全”；单次最多 300 条。</p>
+  <div id="enrich-log"></div>
+ </div>
+ <div class="panel" id="manual-panel">
+  <details id="manual-details">
+   <summary class="manual-summary">🔄 二次补全 · 手动补全（<span id="pending-count">0</span> 条待补全）</summary>
+   <p>核对缺失项，直接填数字或选择；底部「保存修改」一次保存全部改动，不调高德，没有 Key 也能补。</p>
+   <div id="pending-list"></div>
+   <div class="actions"><button id="manual-save" class="primary" type="button">保存修改（不调 Key）</button><button id="manual-enrich" type="button">保存并用高德重试</button><button id="manual-close" type="button">收起</button></div>
+  </details>
+ </div>
+ <div class="section-heading"><h3 id="data-caption"></h3><label>检索<input id="data-search" placeholder="房源名称、编号或片区"></label></div>
+ <div class="table-scroll"><table id="data-table"></table></div>
+ <p class="fine">核验状态：可推荐＝评分齐全；待核验＝缺少评分字段（小字为缺失项）；条件不符＝不满足硬性条件（小字为原因）。补全或补录后可更新。</p>
+</section>
+<section id="view-method" class="view" hidden><div class="section-heading"><div><h2>每一分，都能解释</h2><p>语言理解、规则筛选、用户判断各司其职。</p></div></div><div class="method-grid"><article class="panel"><span class="step">01</span><h3>先满足硬性条件</h3><p>区域、户型、预算、通勤与必要电梯条件依次检查。已知条件不符时排除，关键字段未知时进入待核验。系统不会擅自放宽限制。</p></article><article class="panel"><span class="step">02</span><h3>再比较偏好</h3><p>成本理想值为预算的60%；通勤理想值为15分钟；到站距离从0米到1500米线性计分。分数限制在0到1。理想值是演示规则，并非调查结论。</p></article><article class="panel"><span class="step">03</span><h3>加权合成百分制（买/租两套独立权重）</h3><p>总分 = Σ（维度分数 × 归一化权重）× 100。租房与购房各自保存一套权重、独立归一化：租房成本对照月租预算，购房成本对照总价预算（万元）。配套按超市、医疗、公园三类覆盖计分；居住条件按勾选偏好的匹配比例计分。</p></article><article class="panel"><span class="step">04</span><h3>解释与核验</h3><p>推荐理由从已核验的数值和贡献度生成。总分不代表房屋质量，也不包含安全性判断。费用、路线和房屋状态仍需实地复核。</p></article></div><article class="panel"><h3>AI的作用与边界</h3><p>离线演示采用字符特征的朴素贝叶斯偏好分类与规则字段提取。分类模型使用24条自编训练句，不等同于大语言模型。提交版在浏览器内运行，解析后可修改再确认。</p></article><article class="panel"><h3>数据口径与能力边界</h3><p>目标地点支持全国任意省市区：配置高德 Key 后可对任意地址精确地理编码，并通过 PlaceSearch 真实检索目标周边地铁、公交、商场等 POI；无 Key 时落到内置城市中心。本平台不自动抓取贝壳、链家、安居客等平台——它们无面向个人的开放房源接口，且有登录墙、反爬与浏览器跨域限制；房源通过上传网页（.html）/粘贴文字，或 CSV/JSON 导入接入；上传的文件会合并去重，导入后可调用高德补全坐标、行政区、公交通勤时间与周边配套，只填空缺字段并保留导出日志。另内置全国多城市模拟数据与上海吴泾33条公开观察样本。模拟房源与数值为程序生成、非真实在售；关键未知项保留为空，不默认满分，也不自动降低权重。通勤圈为按等效速度的距离示意，非真实等时圈。</p></article></section>
+<section id="view-experiment" class="view" hidden><div class="section-heading"><div><h2>把选择过程变成可检验的实验</h2><p>固定数据与硬性条件，仅改变排序方法。这里展示算法比较，不冒充用户试用结果。</p></div><button id="export-experiment">导出实验记录</button></div><div id="experiment"></div><article class="panel"><h3>预算变化会增加多少选择？</h3><p>保持当前通勤上限、偏好和其他条件，重算五档预算下的候选数量。比较表不会修改你的筛选条件。</p><div class="table-scroll"><table id="budget-scenarios"></table></div></article><div class="panel"><h3>权重敏感性</h3><p>各维度分别上下调整5个百分点，随后归一化；观察前3名和排序变化。</p><div class="table-scroll"><table id="sensitivity"></table></div></div><div class="panel"><h3>记录你们的真实试用</h3><p>匿名记录任务、方法、用时与评分，下载后用于报告。未填写的数据不会被自动补齐。</p><form id="trial"><div class="import-fields"><label>参与者编号<input name="participant" required maxlength="40" placeholder="如 P01"></label><label>方法<select name="method"><option>成本排序</option><option>固定权重</option><option>个性化权重</option></select></label><label>用时 秒<input name="seconds" type="number" min="1" required></label><label>匹配度 1至5<input name="rating" type="number" min="1" max="5" required></label></div><label>任务与反馈<input name="feedback" required maxlength="500"></label><button class="primary">保存匿名记录</button><button type="button" id="export-trials">下载试用记录</button></form><p id="trial-count" class="fine"></p></div></section>
+<!-- ===== 视图：地图选址 ===== -->
+<section id="view-map" class="view" hidden><div class="map-wrap">
+<div id="map-canvas"></div>
+<div class="map-toolbar">
+<div class="mt-head"><strong>地图选址</strong><span id="map-mode-badge">2D 备用</span></div>
+<button id="map-key-btn" type="button">配置地图 Key · 启用 3D</button>
+<div class="mt-layers">
+<label><input type="checkbox" data-layer="house" checked> 房源住宅</label>
+<label><input type="checkbox" data-layer="mall" checked> 商业圈</label>
+<label><input type="checkbox" data-layer="metro" checked> 地铁站点</label>
+<label><input type="checkbox" data-layer="bus" checked> 公交车站</label>
+<label><input type="checkbox" data-layer="circle" checked> 通勤距离圈</label>
+</div>
+<div class="mt-legend">
+<div class="lg-row"><span class="lg-dot" style="background:#2f7d5b"></span>可推荐房源</div>
+<div class="lg-row"><span class="lg-dot" style="background:#c07a2b"></span>待核验房源</div>
+<div class="lg-row"><span class="lg-dot" style="background:#9aa49d"></span>已排除房源</div>
+<div class="lg-row"><span class="lg-poi" style="background:#2b6cb0">M</span>地铁</div>
+<div class="lg-row"><span class="lg-poi" style="background:#3f9d63">公</span>公交</div>
+<div class="lg-row"><span class="lg-poi" style="background:#8b5cf6">商</span>商圈</div>
+<div class="lg-row"><span class="lg-poi" style="background:#d94848">终</span>通勤目的地</div>
+</div>
+<div class="mt-actions"><button id="map-china" type="button">全国视角</button><button id="map-switch" type="button">切换 3D</button></div>
+</div>
+<div class="map-list" id="map-list"></div>
+<div id="map-boot" class="map-boot" hidden><div class="boot-card"><div class="boot-spin"></div><h3 id="boot-title">地图加载中</h3><p id="boot-msg">正在初始化地图…</p></div></div>
+</div></section>
+<dialog id="map-key-dialog"><h3>配置高德 Key（地图 3D ＋ 数据补全）</h3><div class="dk-steps"><b>免费申请步骤（个人实名即可）：</b><br>1. 打开高德开放平台控制台并注册登录（需实名认证，个人即可）<br>2. 「应用管理 → 我的应用 → 创建新应用」<br>3. 「添加 Key」，服务平台选择「Web端(JS API)」<br>4. 复制生成的 Key 与安全密钥，粘贴到下方<br>5. Key 只保存在本机浏览器；补全时由你的浏览器直接调用高德，站点服务器不接触</div><label>Web 端 Key<input id="mk-key" placeholder="形如 a1b2c3d4e5f6..."></label><label>安全密钥 securityJsCode<input id="mk-secret" placeholder="形如 xyzabc..."></label><div class="actions"><button id="mk-clear" type="button">清除 Key</button><button id="mk-cancel" type="button">关闭</button><button id="mk-save" class="primary" type="button">保存 Key</button></div></dialog>
+<footer>宜居选址 / 课程实践原型<span>数据可追溯 · 规则可复核 · 偏好由你决定</span></footer></main></div>
+<dialog id="compare-dialog"><div class="section-heading"><h2>候选住房对比</h2><button id="close-dialog" aria-label="关闭对比">关闭 ×</button></div><div id="comparison"></div></dialog><script src="app.js"></script></body></html>
